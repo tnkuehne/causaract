@@ -1,0 +1,33 @@
+# Synthea Evaluation Metrics
+
+## Extraction And Terminology
+
+| Cohort | Cases | Runs/case | Event precision (σ) | Event recall (σ) | Event F1 (σ) | Exact CUI (σ) | Exact+hierarchy (σ) | Exact+hierarchy+associative (σ) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+{% for row in rows -%}
+| {{ row.cohort_md }} | {{ row.cases }} | {{ row.runs_per_case }} | {{ row.event_precision_micro_md }}; {{ row.event_precision_dist_md }} | {{ row.event_recall_micro_md }}; {{ row.event_recall_dist_md }} | {{ row.event_f1_micro_md }}; {{ row.event_f1_dist_md }} | {{ row.terminology_exact_micro_md }}; {{ row.terminology_exact_dist_md }} | {{ row.terminology_hierarchy_micro_md }}; {{ row.terminology_hierarchy_dist_md }} | {{ row.terminology_any_related_micro_md }}; {{ row.terminology_any_related_dist_md }} |
+{% endfor %}
+
+## Temporal Graph Reconstruction
+
+| Method | Precision (σ) | Recall (σ) | F1 (σ) | Edges/event (σ) | Components (σ) | Groups (σ) | Group edges (σ) | Date cov (σ) | Date acc (σ) | Same-date cov (σ) | Same-date acc (σ) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+{% for row in temporal_aggregate_rows -%}
+| {{ row.method }} | {{ row.precision_md }} | {{ row.recall_md }} | {{ row.f1_md }} | {{ row.edges_per_event }} | {{ row.components }} | {{ row.groups }} | {{ row.group_edges }} | {{ row.date_cov_md }} | {{ row.date_acc_md }} | {{ row.same_date_cov_md }} | {{ row.same_date_acc_md }} |
+{% endfor %}
+
+## Guideline-Pool Matching
+
+| Cohort | Expected assignments | Unexpected assignments | Cases with expected pool | Cases with unexpected pool |
+| --- | ---: | ---: | ---: | ---: |
+{% for row in rows -%}
+| {{ row.cohort_md }} | {{ row.expected_assignment_micro_md }}; {{ row.expected_assignment_dist_md }} | {{ row.unexpected_assignment_micro_md }}; {{ row.unexpected_assignment_dist_md }} | {{ row.cases_with_expected_pool_md }} | {{ row.cases_with_unexpected_pool_md }} |
+{% endfor %}
+
+## Terminology Hierarchy Distance
+
+| Cohort | Hierarchy-only mean (σ) | Hierarchy-only median [IQR] | Distance 1 | Distance 2 | Exact+hierarchy mean (σ) | Exact+hierarchy median [IQR] |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+{% for row in rows -%}
+| {{ row.cohort_md }} | {{ row.hierarchy_only_mean_sd_md }} | {{ row.hierarchy_only_median_iqr_md }} | {{ row.hierarchy_distance_1 }} | {{ row.hierarchy_distance_2 }} | {{ row.exact_hierarchy_mean_sd_md }} | {{ row.exact_hierarchy_median_iqr_md }} |
+{% endfor %}

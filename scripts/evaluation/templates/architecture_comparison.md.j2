@@ -1,0 +1,7 @@
+# Architecture Comparison Metrics
+
+| Backend | Synthea cases | Synthea runs/case | Synthea event F1 | Synthea temporal F1 | Synthea expected pool | Guideline cases | Guideline runs/case | Exact recovery | Stable recovery | E3C cases | E3C runs/case | E3C event F1 | E3C temporal F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+{% for row in rows -%}
+| {{ row.backend_md }} | {{ row.synthea_cases }} | {{ row.synthea_runs_per_case }} | {{ row.synthea_event_f1_md }} | {{ row.synthea_temporal_f1_md }} | {{ row.synthea_expected_assignment_md }} | {{ row.guideline_cases }} | {{ row.guideline_runs_per_case }} | {{ row.guideline_recovery_md }} | {{ row.guideline_stable_recovery_md }} | {{ row.e3c_cases }} | {{ row.e3c_runs_per_case }} | {{ row.e3c_event_f1_md }} | {{ row.e3c_temporal_f1_md }} |
+{% endfor %}

@@ -1,0 +1,16 @@
+\begin{table}[tbp]
+    \centering
+    \small
+    \caption{Guideline-derived source-guideline recovery and lexical BM25 baselines.}
+    \label{tab:guideline-source-recovery}
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+        \toprule
+        Method & Cases & \makecell[r]{Runs/\\case} & Exact/top-1 & Top-3 & Top-5 & MRR & Median rank \\
+        \midrule
+{% for row in source_rows %}
+        {{ row.method }} & {{ row.cases }} & {{ row.runs_per_case }} & {{ row.exact_or_top1 }} & {{ row.top3 }} & {{ row.top5 }} & {{ row.mrr }} & {{ row.median_rank }} \\
+{% endfor %}
+        \bottomrule
+    \end{tabular*}
+\end{table}

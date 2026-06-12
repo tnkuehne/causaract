@@ -1,0 +1,32 @@
+\begin{table}[tbp]
+    \centering
+    \small
+    \caption{Synthea event extraction and terminology accuracy with deterministic baselines. Standard and ablation rows report mean ($\sigma$) across repeated case runs; deterministic baselines report aggregate rates. Terminology columns report exact \gls{cui} accuracy, exact-plus-hierarchy accuracy, and exact-plus-hierarchy-or-associative accuracy.}
+    \label{tab:synthea-extraction-terminology}
+    \setlength{\tabcolsep}{4pt}
+    \begin{adjustbox}{max width=\textwidth}
+    \begin{tabular}{@{}lccrrrrrr@{}}
+        \toprule
+        & & & \multicolumn{3}{c}{Event extraction} & \multicolumn{3}{c}{Terminology accuracy} \\
+        \cmidrule(lr){4-6}\cmidrule(l){7-9}
+        Cohort or baseline & Cases & \makecell[r]{Runs/\\case} & \makecell[r]{Precision\\($\sigma$)} & \makecell[r]{Recall\\($\sigma$)} & \makecell[r]{F1\\($\sigma$)} & \makecell[r]{Exact\\($\sigma$)} & \makecell[r]{+hier.\\($\sigma$)} & \makecell[r]{+assoc.\\($\sigma$)} \\
+        \midrule
+{% for row in rows %}
+        {{ row.cohort_tex }} & {{ row.cases }} & {{ row.runs_per_case }} & {{ row.event_precision_tex }} & {{ row.event_recall_tex }} & {{ row.event_f1_tex }} & {{ row.terminology_exact_tex }} & {{ row.terminology_hierarchy_tex }} & {{ row.terminology_any_related_tex }} \\
+{% endfor %}
+{% if extraction_ablation_rows %}
+        \addlinespace
+{% for row in extraction_ablation_rows %}
+        {{ row.cohort_tex }} & {{ row.cases }} & {{ row.runs_per_case }} & {{ row.event_precision_tex }} & {{ row.event_recall_tex }} & {{ row.event_f1_tex }} & {{ row.terminology_exact_tex }} & {{ row.terminology_hierarchy_tex }} & {{ row.terminology_any_related_tex }} \\
+{% endfor %}
+{% endif %}
+{% if extraction_baseline_rows %}
+        \addlinespace
+{% for row in extraction_baseline_rows %}
+        {{ row.cohort_tex }} & {{ row.cases }} & {{ row.runs_per_case }} & {{ row.event_precision_tex }} & {{ row.event_recall_tex }} & {{ row.event_f1_tex }} & {{ row.terminology_exact_tex }} & {{ row.terminology_hierarchy_tex }} & {{ row.terminology_any_related_tex }} \\
+{% endfor %}
+{% endif %}
+        \bottomrule
+    \end{tabular}
+    \end{adjustbox}
+\end{table}

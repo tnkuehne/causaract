@@ -1,0 +1,16 @@
+\begin{table}[tbp]
+    \centering
+    \small
+    \caption{Synthea condition-family guideline-pool matching. Values are micro-averaged rates.}
+    \label{tab:synthea-pool-matching}
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+        \toprule
+        Cohort & \makecell[r]{Expected\\assignments} & \makecell[r]{Unexpected\\assignments} & \makecell[r]{Cases with\\expected pool} & \makecell[r]{Cases with\\unexpected pool} \\
+        \midrule
+{% for row in rows %}
+        {{ row.cohort_tex }} & {{ row.expected_assignment_rate_tex }} & {{ row.unexpected_assignment_rate_tex }} & {{ row.cases_with_expected_pool_tex }} & {{ row.cases_with_unexpected_pool_tex }} \\
+{% endfor %}
+        \bottomrule
+    \end{tabular*}
+\end{table}

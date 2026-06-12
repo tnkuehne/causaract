@@ -1,0 +1,16 @@
+\begin{table}[tbp]
+    \centering
+    \scriptsize
+    \caption{Guideline-derived source-assignment diagnostics for agent methods.}
+    \label{tab:guideline-source-diagnostics}
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+        \toprule
+        Method & Cases & \makecell[r]{Runs/\\case} & Recovery & Dominance & \makecell[r]{Source\\share} & \makecell[r]{Assigned\\guidelines} & \makecell[r]{Assigned-event\\coverage} & \makecell[r]{Source\\read} \\
+        \midrule
+{% for row in diagnostic_rows %}
+        {{ row.method }} & {{ row.cases }} & {{ row.runs_per_case }} & {{ row.recovery }} & {{ row.source_dominance }} & {{ row.source_share }} & {{ row.assigned_guidelines }} & {{ row.assigned_event_coverage }} & {{ row.source_read }} \\
+{% endfor %}
+        \bottomrule
+    \end{tabular*}
+\end{table}

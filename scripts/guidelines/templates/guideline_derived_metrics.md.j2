@@ -1,0 +1,25 @@
+# Guideline-Derived Benchmark Metrics
+
+## Source Recovery
+
+| Method | Cases | Runs/case | Exact/top-1 | Top-3 | Top-5 | MRR | Median rank |
+|---|---:|---:|---:|---:|---:|---:|---:|
+{% for row in source_rows -%}
+| {{ row.method }} | {{ row.cases }} | {{ row.runs_per_case }} | {{ row.exact_or_top1_markdown }} | {{ row.top3_markdown }} | {{ row.top5_markdown }} | {{ row.mrr_markdown }} | {{ row.median_rank_markdown }} |
+{% endfor %}
+
+## Source Assignment Diagnostics
+
+| Method | Cases | Runs/case | Recovery | Dominance | Source share | Assigned guidelines | Assigned-event coverage | Source read |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+{% for row in diagnostic_rows -%}
+| {{ row.method }} | {{ row.cases }} | {{ row.runs_per_case }} | {{ row.recovery_markdown }} | {{ row.source_dominance_markdown }} | {{ row.source_share_markdown }} | {{ row.assigned_guidelines_markdown }} | {{ row.assigned_event_coverage_markdown }} | {{ row.source_read_markdown }} |
+{% endfor %}
+
+## Phase Evidence
+
+| Method | Cases | Runs/case | Assignments | Evaluable | Exact | Source overlap | Source containment |
+|---|---:|---:|---:|---:|---:|---:|---:|
+{% for row in phase_rows -%}
+| {{ row.method }} | {{ row.cases }} | {{ row.runs_per_case }} | {{ row.assignments }} | {{ row.evaluable_markdown }} | {{ row.exact_markdown }} | {{ row.overlap_markdown }} | {{ row.containment_markdown }} |
+{% endfor %}

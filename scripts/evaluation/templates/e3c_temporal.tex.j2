@@ -1,0 +1,16 @@
+\begin{table}[tbp]
+    \centering
+    \scriptsize
+    \caption{E3C temporal graph reconstruction and document-order baseline. Standard and ablation rows report mean ($\sigma$) across repeated document runs; deterministic baselines report aggregate rates.}
+    \label{tab:e3c-temporal}
+    \setlength{\tabcolsep}{2pt}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+        \toprule
+        Method & \makecell[r]{Precision\\($\sigma$)} & \makecell[r]{Recall\\($\sigma$)} & \makecell[r]{F1\\($\sigma$)} & \makecell[r]{Edges/\\event\\($\sigma$)} & \makecell[r]{Components\\($\sigma$)} & \makecell[r]{Groups\\($\sigma$)} & \makecell[r]{Group\\edges\\($\sigma$)} \\
+        \midrule
+{% for row in temporal_aggregate_rows %}
+        {{ row.method_tex }} & {{ row.precision }} & {{ row.recall }} & {{ row.f1 }} & {{ row.edges_per_event }} & {{ row.components }} & {{ row.groups }} & {{ row.group_edges }} \\
+{% endfor %}
+        \bottomrule
+    \end{tabular*}
+\end{table}

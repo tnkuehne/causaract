@@ -1,0 +1,40 @@
+\begin{table}[tbp]
+    \centering
+    \scriptsize
+    \caption{Mean per-run token and cost usage by evaluation stage. Cost is reported in USD; latency is mean traced-stage latency in seconds. Total rows aggregate non-latency usage across stages.}
+    \label{tab:langfuse-stage-usage}
+    \setlength{\tabcolsep}{2pt}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllrrrrrrr@{}}
+        \toprule
+        & & & & & & \multicolumn{3}{c}{Tokens/run} & \makecell[r]{Mean\\latency} \\
+        \cmidrule(lr){7-9}\cmidrule(l){10-10}
+        Backend & Track & Stage & Cases & \makecell[r]{Runs/\\case} & Cost/run & Input & Output & Cache read & s \\
+        \midrule
+{% for row in stage_rows %}
+{% if row.separator_before %}
+        \midrule
+{% endif %}
+        {{ row.backend }} & {{ row.track }} & {{ row.stage }} & {{ row.cases }} & {{ row.runs_per_case }} & {{ row.cost_per_run_tex }} & {{ row.input_tokens_per_run_tex }} & {{ row.output_tokens_per_run_tex }} & {{ row.cache_read_tokens_per_run_tex }} & {{ row.latency }} \\
+{% endfor %}
+        \bottomrule
+    \end{tabular*}
+\end{table}
+
+{% if tool_rows %}
+\begin{table}[tbp]
+    \centering
+    \scriptsize
+    \caption{Tool-use frequency in instrumented evaluation stages.}
+    \label{tab:langfuse-tool-usage}
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llllrrrrr@{}}
+        \toprule
+        Backend & Track & Stage & Tool & Cases & \makecell[r]{Runs/\\case} & Cases using & Calls & Calls/run \\
+        \midrule
+{% for row in tool_rows %}
+        {{ row.backend }} & {{ row.track }} & {{ row.stage }} & {{ row.tool }} & {{ row.cases }} & {{ row.runs_per_case }} & {{ row.cases_with_tool }} & {{ row.calls }} & {{ row.calls_per_run }} \\
+{% endfor %}
+        \bottomrule
+    \end{tabular*}
+\end{table}
+{% endif %}

@@ -1,0 +1,16 @@
+\begin{table}[tbp]
+    \centering
+    \small
+    \caption{\Gls{umls} hierarchy distance for non-exact hierarchy-related Synthea terminology matches. Here, $n$ is the number of non-exact hierarchy-related matches and $d$ is the shortest \gls{umls} hierarchy distance.}
+    \label{tab:synthea-hierarchy-distance}
+    \setlength{\tabcolsep}{5pt}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+        \toprule
+        Cohort & n & d=1 & d=2 & Mean ($\sigma$) & Median [IQR] \\
+        \midrule
+{% for row in rows %}
+        {{ row.cohort_tex }} & {{ row.hierarchy_only_n }} & {{ row.hierarchy_distance_1 }} & {{ row.hierarchy_distance_2 }} & {{ row.hierarchy_only_mean_sd_tex }} & {{ row.hierarchy_only_median_iqr_tex }} \\
+{% endfor %}
+        \bottomrule
+    \end{tabular*}
+\end{table}

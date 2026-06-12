@@ -1,0 +1,17 @@
+# E3C Evaluation Metrics
+
+## Event Extraction And Terminology
+
+| Document | Cases | Runs/case | Gold events | Precision (σ) | Recall (σ) | F1 (σ) | Assertion acc. (σ) | Exact CUI (σ) | Exact+hier. CUI (σ) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+{% for row in rows -%}
+| {{ row.name_md }} | {{ row.cases }} | {{ row.runs_per_case }} | {{ row.gold_events }} | {{ row.event_precision_micro_md }}; {{ row.event_precision_mean_sd_md }} | {{ row.event_recall_micro_md }}; {{ row.event_recall_mean_sd_md }} | {{ row.event_f1_micro_md }}; {{ row.event_f1_mean_sd_md }} | {{ row.assertion_accuracy_micro_md }}; {{ row.assertion_accuracy_mean_sd_md }} | {{ row.cui_accuracy_micro_md }}; {{ row.cui_accuracy_mean_sd_md }} | {{ row.cui_relaxed_accuracy_micro_md }}; {{ row.cui_relaxed_accuracy_mean_sd_md }} |
+{% endfor %}
+
+## Temporal Reconstruction
+
+| Method | Precision (σ) | Recall (σ) | F1 (σ) | Edges/event (σ) | Components (σ) | Groups (σ) | Group edges (σ) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+{% for row in temporal_aggregate_rows -%}
+| {{ row.method }} | {{ row.precision_md }} | {{ row.recall_md }} | {{ row.f1_md }} | {{ row.edges_per_event }} | {{ row.components }} | {{ row.groups }} | {{ row.group_edges }} |
+{% endfor %}

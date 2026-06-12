@@ -1,0 +1,16 @@
+\begin{table}[tbp]
+    \centering
+    \scriptsize
+    \caption{Guideline-derived phase-evidence alignment on assignments to the originating guideline.}
+    \label{tab:guideline-phase-evidence}
+    \setlength{\tabcolsep}{2pt}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+        \toprule
+        Method & Cases & \makecell[r]{Runs/\\case} & Assign. & Evaluable & Exact & \makecell[r]{Source\\overlap} & \makecell[r]{Source\\contain.} \\
+        \midrule
+{% for row in phase_rows %}
+        {{ row.method }} & {{ row.cases }} & {{ row.runs_per_case }} & {{ row.assignments }} & {{ row.evaluable }} & {{ row.exact }} & {{ row.overlap }} & {{ row.containment }} \\
+{% endfor %}
+        \bottomrule
+    \end{tabular*}
+\end{table}

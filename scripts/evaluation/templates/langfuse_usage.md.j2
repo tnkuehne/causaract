@@ -1,0 +1,36 @@
+# Langfuse Usage Metrics
+
+## Backend Usage
+
+| Backend | Cases | Runs/case | Cost/run | Input/run | Output/run | Cache read/run | Tool calls/run | Terminology/run | Search/run | Read/run | Mean latency (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+{% for row in backend_rows -%}
+| {{ row.backend }} | {{ row.cases }} | {{ row.runs_per_case }} | {{ row.cost_per_run }} | {{ row.input_tokens_per_run }} | {{ row.output_tokens_per_run }} | {{ row.cache_read_tokens_per_run }} | {{ row.tool_calls_per_run }} | {{ row.terminology_calls_per_run }} | {{ row.search_calls_per_run }} | {{ row.read_calls_per_run }} | {{ row.latency }} |
+{% endfor %}
+
+## Backend Tool Usage
+
+| Backend | Tool | Cases | Runs/case | Cases with tool | Calls | Calls/run | Mean latency (s) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+{% for row in backend_tool_rows -%}
+| {{ row.backend }} | {{ row.tool_md }} | {{ row.cases }} | {{ row.runs_per_case }} | {{ row.cases_with_tool }} | {{ row.calls }} | {{ row.calls_per_run }} | {{ row.latency }} |
+{% endfor %}
+
+## Stage Usage
+
+| Backend | Track | Stage | Cases | Runs/case | Cost/run | Input/run | Output/run | Cache read/run | Mean latency (s) |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+{% for row in stage_rows -%}
+{% if row.separator_before -%}
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+{% endif -%}
+| {{ row.backend }} | {{ row.track_md }} | {{ row.stage_md }} | {{ row.cases }} | {{ row.runs_per_case }} | {{ row.cost_per_run }} | {{ row.input_tokens_per_run }} | {{ row.output_tokens_per_run }} | {{ row.cache_read_tokens_per_run }} | {{ row.latency }} |
+{% endfor %}
+
+## Tool Usage
+
+| Backend | Track | Stage | Tool | Cases | Runs/case | Cases with tool | Calls | Calls/run | Mean latency (s) |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+{% for row in tool_rows -%}
+| {{ row.backend }} | {{ row.track_md }} | {{ row.stage_md }} | {{ row.tool_md }} | {{ row.cases }} | {{ row.runs_per_case }} | {{ row.cases_with_tool }} | {{ row.calls }} | {{ row.calls_per_run }} | {{ row.latency }} |
+{% endfor %}

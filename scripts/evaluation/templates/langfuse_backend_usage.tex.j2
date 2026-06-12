@@ -1,0 +1,18 @@
+\begin{table}[tbp]
+    \centering
+    \scriptsize
+    \caption{Mean per-run token, cost, and tool usage by execution architecture. Cost is reported in USD.}
+    \label{tab:langfuse-backend-usage}
+    \setlength{\tabcolsep}{2pt}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
+        \toprule
+        & & & & \multicolumn{3}{c}{Tokens/run} & \multicolumn{4}{c}{Tool calls/run} \\
+        \cmidrule(lr){5-7}\cmidrule(l){8-11}
+        Backend & Cases & \makecell[r]{Runs/\\case} & Cost/run & Input & Output & Cache read & Total & Term. & Search & Read \\
+        \midrule
+{% for row in backend_rows %}
+        {{ row.backend }} & {{ row.cases }} & {{ row.runs_per_case }} & {{ row.cost_per_run_tex }} & {{ row.input_tokens_per_run_tex }} & {{ row.output_tokens_per_run_tex }} & {{ row.cache_read_tokens_per_run_tex }} & {{ row.tool_calls_per_run_tex }} & {{ row.terminology_calls_per_run_tex }} & {{ row.search_calls_per_run_tex }} & {{ row.read_calls_per_run_tex }} \\
+{% endfor %}
+        \bottomrule
+    \end{tabular*}
+\end{table}

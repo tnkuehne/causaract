@@ -1,0 +1,24 @@
+\begin{table}[tbp]
+    \centering
+    \small
+    \caption{E3C real-text event extraction and terminology-accuracy sanity-check results with deterministic baselines. Standard and ablation rows report mean ($\sigma$) across repeated document runs; deterministic baselines report aggregate rates. Terminology columns report exact \gls{cui} accuracy and exact-plus-hierarchy accuracy.}
+    \label{tab:e3c-event-extraction}
+    \setlength{\tabcolsep}{4pt}
+    \begin{adjustbox}{max width=\textwidth}
+    \begin{tabular}{@{}lrrrrr@{}}
+        \toprule
+        & \multicolumn{3}{c}{Event extraction} & \multicolumn{2}{c}{Terminology accuracy} \\
+        \cmidrule(lr){2-4}\cmidrule(l){5-6}
+        Method & \makecell[r]{Precision\\($\sigma$)} & \makecell[r]{Recall\\($\sigma$)} & \makecell[r]{F1\\($\sigma$)} & \makecell[r]{Exact\\($\sigma$)} & \makecell[r]{+hier.\\($\sigma$)} \\
+        \midrule
+{% for row in extraction_baseline_rows %}
+        {{ row.method_tex }} & {{ row.event_precision_rate_tex }} & {{ row.event_recall_rate_tex }} & {{ row.event_f1_rate_tex }} & {{ row.terminology_exact_rate_tex }} & {{ row.terminology_hierarchy_rate_tex }} \\
+{% endfor %}
+        \midrule
+        Documents & \multicolumn{5}{r}{ {{ overall.cases }} } \\
+        Runs/case & \multicolumn{5}{r}{ {{ overall.runs_per_case }} } \\
+        Standard assertion accuracy & \multicolumn{5}{r}{ {{ overall.assertion_accuracy_count_tex }} ({{ overall.assertion_accuracy_rate_tex }}) } \\
+        \bottomrule
+    \end{tabular}
+    \end{adjustbox}
+\end{table}

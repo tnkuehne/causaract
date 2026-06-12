@@ -1,0 +1,18 @@
+\begin{table}[tbp]
+    \centering
+    \scriptsize
+    \caption{Synthea temporal graph reconstruction and non-agentic baselines. Standard and ablation rows report mean ($\sigma$) across repeated case runs; deterministic baselines report aggregate rates.}
+    \label{tab:synthea-temporal}
+    \setlength{\tabcolsep}{2pt}
+    \begin{adjustbox}{max width=\textwidth}
+    \begin{tabular}{@{}lrrrrrrrrrrr@{}}
+        \toprule
+        Method & \makecell[r]{Precision\\($\sigma$)} & \makecell[r]{Recall\\($\sigma$)} & \makecell[r]{F1\\($\sigma$)} & \makecell[r]{Edges/\\event\\($\sigma$)} & \makecell[r]{Components\\($\sigma$)} & \makecell[r]{Groups\\($\sigma$)} & \makecell[r]{Group\\edges\\($\sigma$)} & \makecell[r]{Date\\cov.\\($\sigma$)} & \makecell[r]{Date\\acc.\\($\sigma$)} & \makecell[r]{Same-date\\cov.\\($\sigma$)} & \makecell[r]{Same-date\\acc.\\($\sigma$)} \\
+        \midrule
+{% for row in temporal_aggregate_rows %}
+        {{ row.method_tex }} & {{ row.precision }} & {{ row.recall }} & {{ row.f1 }} & {{ row.edges_per_event }} & {{ row.components }} & {{ row.groups }} & {{ row.group_edges }} & {{ row.date_cov }} & {{ row.date_acc }} & {{ row.same_date_cov }} & {{ row.same_date_acc }} \\
+{% endfor %}
+        \bottomrule
+    \end{tabular}
+    \end{adjustbox}
+\end{table}
